@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu pase de entrada · Únete al grupo</title>
+<meta name="description" content="Entra gratis a nuestro grupo de Telegram en un toque.">
+<meta name="theme-color" content="#f3ece0">
+<meta property="og:title" content="Tu pase de entrada al grupo">
+<meta property="og:description" content="Entra gratis a nuestro grupo de Telegram en un toque.">
+<style>
+  :root{
+    --paper:#f3ece0;
+    --ink:#1d1a16;
+    --muted:#6e665b;
+    --line:#d9cfbf;
+    --card:#fffaf2;
+    --tg:#229ed9;
+    --tg-dark:#1679ab;
+    --sun:#ffcf3f;
+    --coral:#ff6b4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(29,26,22,.08) 1px, transparent 0);
+    background-size:18px 18px;
+    padding:22px 16px 40px;
+    display:flex;justify-content:center;
+  }
+  .wrap{width:100%;max-width:420px}
+
+  /* barra superior */
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .brand{font-weight:900;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+  .brand b{color:var(--tg)}
+  .live{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .live i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+
+  /* aviso TikTok */
+  .note{
+    display:none;
+    background:var(--sun);
+    border:2px solid var(--ink);
+    border-radius:14px;
+    padding:14px 14px 14px 16px;
+    margin-bottom:18px;
+    box-shadow:4px 4px 0 var(--ink);
+    transform:rotate(-1deg);
+    font-size:14.5px;line-height:1.45;font-weight:600;
+  }
+  .note.show{display:block}
+  .note strong{display:block;font-size:15.5px;font-weight:900;margin-bottom:4px}
+  .dots{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 6px;font-weight:900;letter-spacing:1px}
+
+  /* ticket */
+  .ticket{
+    position:relative;
+    background:var(--card);
+    border:2px solid var(--ink);
+    border-radius:22px;
+    box-shadow:6px 6px 0 var(--ink);
+    overflow:hidden;
+  }
+  .t-head{
+    padding:22px 22px 20px;
+    position:relative;
+  }
+  .t-label{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px;
+  }
+  .t-label svg{width:14px;height:14px}
+  h1{
+    font-size:31px;line-height:1.08;font-weight:900;letter-spacing:-.02em;
+    margin:16px 0 10px;
+  }
+  h1 em{font-style:normal;background:linear-gradient(transparent 58%, var(--sun) 58%);padding:0 2px}
+  .sub{color:var(--muted);font-size:15px;line-height:1.5;font-weight:500}
+
+  .stamp{
+    position:absolute;top:18px;right:16px;
+    width:78px;height:78px;border-radius:50%;
+    border:2.5px dashed var(--coral);color:var(--coral);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:11px;font-weight:900;line-height:1.1;letter-spacing:.06em;text-transform:uppercase;
+    transform:rotate(14deg);
+    background:rgba(255,107,74,.06);
+  }
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+  .fact{border-top:1.5px solid var(--line);padding-top:8px}
+  .fact small{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .fact span{font-weight:800;font-size:15px}
+
+  /* línea de corte */
+  .tear{position:relative;height:0;border-top:2px dashed var(--ink);margin:0 18px}
+  .tear::before,.tear::after{
+    content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--ink);
+  }
+  .tear::before{left:-34px}
+  .tear::after{right:-34px}
+
+  .t-stub{padding:20px 22px 22px}
+  .go{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    width:100%;text-decoration:none;color:#fff;
+    background:var(--tg);
+    border:2px solid var(--ink);border-radius:16px;
+    padding:17px 18px 17px 20px;
+    font-size:18px;font-weight:900;letter-spacing:.01em;
+    box-shadow:0 5px 0 var(--ink);
+    transition:transform .08s, box-shadow .08s, background .2s;
+  }
+  .go:hover{background:var(--tg-dark)}
+  .go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+  .go .arrow{
+    width:38px;height:38px;border-radius:12px;background:#fff;color:var(--tg);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    animation:nudge 1.4s ease-in-out infinite;
+  }
+  @keyframes nudge{50%{transform:translateX(4px)}}
+  .go .arrow svg{width:20px;height:20px}
+  .mini{
+    display:flex;gap:10px;margin-top:12px;
+  }
+  .mini button,.mini a{
+    flex:1;text-align:center;text-decoration:none;cursor:pointer;
+    font:inherit;font-size:13.5px;font-weight:800;color:var(--ink);
+    background:transparent;border:1.5px solid var(--ink);border-radius:12px;padding:11px 8px;
+  }
+  .mini button:active,.mini a:active{background:var(--line)}
+  .code{
+    margin-top:14px;text-align:center;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.3em;color:var(--muted)
+  }
+  .barcode{height:34px;margin:10px auto 0;max-width:240px;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 14px);
+    opacity:.85;border-radius:2px}
+
+  /* sección sin app */
+  .noapp{
+    margin-top:26px;
+    background:var(--ink);color:#f7f1e6;
+    border-radius:20px;overflow:hidden;
+  }
+  .noapp summary{
+    list-style:none;cursor:pointer;
+    padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    font-weight:900;font-size:16.5px;
+  }
+  .noapp summary::-webkit-details-marker{display:none}
+  .noapp summary .plus{
+    width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;
+    transition:transform .25s;flex-shrink:0;
+  }
+  .noapp[open] summary .plus{transform:rotate(45deg)}
+  .noapp .body{padding:0 20px 20px}
+  .lead{color:#cfc6b8;font-size:14px;line-height:1.5;margin-bottom:14px}
+  .steps{display:flex;flex-direction:column;gap:10px;counter-reset:s}
+  .step{
+    display:flex;gap:12px;align-items:flex-start;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:12px;font-size:14.5px;line-height:1.4;
+  }
+  .step::before{
+    counter-increment:s;content:counter(s);
+    flex-shrink:0;width:26px;height:26px;border-radius:8px;
+    background:var(--tg);color:#fff;font-weight:900;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .store{
+    display:flex;align-items:center;gap:10px;text-decoration:none;
+    background:#f7f1e6;color:var(--ink);border-radius:14px;padding:11px 12px;
+    border:2px solid transparent;
+  }
+  .store.mine{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,207,63,.25)}
+  .store svg{width:24px;height:24px;flex-shrink:0}
+  .store small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .store b{font-size:14.5px;font-weight:900}
+
+  /* como entrar desde tiktok (siempre visible, compacto) */
+  .how{margin-top:22px;border:2px solid var(--ink);border-radius:18px;padding:16px 18px;background:var(--card)}
+  .how h2{font-size:15px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .how ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .how li{display:flex;gap:10px;font-size:14px;line-height:1.4;color:#3b352d}
+  .how li b.n{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--coral);flex-shrink:0}
+
+  footer{margin-top:26px;text-align:center;font-size:12px;color:var(--muted)}
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);
+    background:var(--ink);color:#fff;font-weight:800;font-size:14px;
+    padding:12px 18px;border-radius:999px;transition:transform .3s;z-index:9;
+  }
+  .toast.on{transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    h1{font-size:27px}
+    .stamp{width:66px;height:66px;font-size:9.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">CAP<b>·</b>2026</div>
+    <div class="live"><i></i> Grupo activo</div>
+  </div>
+
+  <!-- Solo aparece si la persona abrió el link dentro de TikTok / Instagram / Facebook -->
+  <div class="note" id="inapp">
+    <strong>✋ Estás dentro de <span id="appname">TikTok</span></strong>
+    Desde aquí Telegram no abre. Toca <span class="dots">···</span> arriba a la derecha y elige <b>«Abrir en el navegador»</b>. Luego toca el botón azul.
+  </div>
+
+  <section class="ticket">
+    <div class="t-head">
+      <span class="t-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/></svg>
+        Pase de entrada
+      </span>
+      <div class="stamp">Acceso<br>gratis</div>
+      <h1>Tu lugar en el grupo <em>ya está</em> reservado</h1>
+      <p class="sub">Toca el botón y entra directo a nuestro Telegram. Sin pagos y sin formularios.</p>
+
+      <div class="facts">
+        <div class="fact"><small>Precio</small><span>S/ 0</span></div>
+        <div class="fact"><small>Tiempo</small><span>1 toque</span></div>
+        <div class="fact"><small>App</small><span>Telegram</span></div>
+      </div>
+    </div>
+
+    <div class="tear"></div>
+
+    <div class="t-stub">
+      <a class="go" id="go" href="https://t.me/cap2026_bot" target="_blank" rel="noopener">
+        <span>Entrar al grupo</span>
+        <span class="arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <div class="mini">
+        <a href="tg://resolve?domain=cap2026_bot">📲 Abrir en la app</a>
+        <button type="button" id="copy">🔗 Copiar link</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="code">T.ME/CAP2026_BOT</div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>👀 ¿Llegaste desde TikTok?</h2>
+    <ol>
+      <li><b class="n">01</b><span>Toca los <span class="dots">···</span> de arriba a la derecha.</span></li>
+      <li><b class="n">02</b><span>Elige <b>«Abrir en el navegador»</b>.</span></li>
+      <li><b class="n">03</b><span>Toca <b>Entrar al grupo</b> y en Telegram presiona <b>«Iniciar»</b>.</span></li>
+    </ol>
+  </section>
+
+  <details class="noapp" id="noapp">
+    <summary>¿No tienes Telegram? <span class="plus">+</span></summary>
+    <div class="body">
+      <p class="lead">Es gratis y se instala en menos de un minuto:</p>
+      <div class="steps">
+        <div class="step">Descárgalo con el botón de tu celular 👇</div>
+        <div class="step">Ábrelo, pon tu número y escribe el código que te llega por SMS.</div>
+        <div class="step">Regresa a esta página y toca <b>&nbsp;Entrar al grupo</b>.</div>
+      </div>
+      <div class="stores">
+        <a class="store" id="android" href="https://play.google.com/store/apps/details?id=org.telegram.messenger" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.7 0 2.4z"/><path fill="#ea4335" d="M13.4 12 3.6 21.8c.3.2.8.2 1.3-.1l11.9-6.3z"/><path fill="#4285f4" d="M13.4 12 16.8 8.6 4.9 2.3c-.5-.3-1-.3-1.3-.1z"/></svg>
+          <span><small>Android</small><b>Play Store</b></span>
+        </a>
+        <a class="store" id="ios" href="https://apps.apple.com/app/telegram-messenger/id686449807" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="#1d1a16" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.700 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>
+          <span><small>iPhone</small><b>App Store</b></span>
+        </a>
+      </div>
+    </div>
+  </details>
+
+  <footer>Grupo oficial CAP 2026 en Telegram</footer>
+</div>
+
+<div class="toast" id="toast">✅ Link copiado</div>
+
+<script>
+(function(){
+  var LINK = "https://t.me/cap2026_bot";
+  var ua = navigator.userAgent || "";
+
+  // Detectar navegador interno de apps
+  var apps = [
+    [/musical_ly|BytedanceWebview|TikTok|trill/i, "TikTok"],
+    [/Instagram/i, "Instagram"],
+    [/FBAN|FBAV|FB_IAB/i, "Facebook"]
+  ];
+  for (var i = 0; i < apps.length; i++) {
+    if (apps[i][0].test(ua)) {
+      document.getElementById("appname").textContent = apps[i][1];
+      document.getElementById("inapp").classList.add("show");
+      break;
+    }
+  }
+
+  // Resaltar la tienda de su celular
+  if (/android/i.test(ua)) document.getElementById("android").classList.add("mine");
+  else if (/iphone|ipad|ipod/i.test(ua)) document.getElementById("ios").classList.add("mine");
+
+  // Copiar link
+  var toast = document.getElementById("toast");
+  function showToast(t){
+    toast.textContent = t;
+    toast.classList.add("on");
+    setTimeout(function(){ toast.classList.remove("on"); }, 2000);
+  }
+  document.getElementById("copy").addEventListener("click", function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(LINK).then(function(){ showToast("✅ Link copiado"); }, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = LINK; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("✅ Link copiado"); }
+      catch(e){ showToast(LINK); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
